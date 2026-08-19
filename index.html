@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>RJK97 Live</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+        <h1>RJK97 Live</h1>
+
+        <p>
+            Welcome to my live streaming room 💗
+        </p>
+    </header>
+
+
+    <!-- =====================================================
+         LIVE CONTROLS
+    ====================================================== -->
+
+    <section class="live-controls">
+
+        <h2>🎥 Live Control</h2>
+
+        <div class="control-buttons">
+
+            <button
+                id="startLiveBtn"
+                class="start-btn"
+            >
+                🔴 Start Live
+            </button>
+
+
+            <button
+                id="shareScreenBtn"
+                class="share-btn"
+            >
+                🖥️ Share Screen
+            </button>
+
+
+            <button
+                id="toggleMicBtn"
+                class="mic-btn"
+            >
+                🎙️ Mic ON
+            </button>
+
+
+            <button
+                id="toggleCameraBtn"
+                class="camera-btn"
+            >
+                📹 Camera ON
+            </button>
+
+
+            <button
+                id="stopLiveBtn"
+                class="stop-btn"
+            >
+                ⏹️ Stop Live
+            </button>
+
+        </div>
+
+
+        <p id="liveStatus">
+            Status: Belum live
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             LIVE VIDEO
+        ================================================== -->
+
+        <section class="live-section">
+
+            <div class="live-video">
+
+                <div class="video-container">
+
+
+                    <!-- LIVE BADGE -->
+
+                    <div
+                        id="liveBadge"
+                        class="live-badge"
+                    >
+                        🔴 LIVE
+                    </div>
+
+
+                    <!-- VIDEO -->
+
+                    <video
+                        id="liveVideo"
+                        autoplay
+                        playsinline
+                    ></video>
+
+
+                    <!-- FULLSCREEN -->
+
+                    <button
+                        id="fullscreenBtn"
+                        class="fullscreen-btn"
+                        type="button"
+                    >
+                        ⛶
+                    </button>
+
+
+                    <!-- PLACEHOLDER -->
+
+                    <div
+                        id="videoPlaceholder"
+                        class="video-placeholder"
+                    >
+
+                        <span>🔴</span>
+
+                        <h2>
+                            LIVE STREAM
+                        </h2>
+
+                        <p>
+                            Live streaming akan tampil di sini
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIEWER COUNT -->
+
+            <div class="viewer-info">
+
+                👀
+
+                <strong id="viewerCount">
+                    0
+                </strong>
+
+                people watching
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LIVE CHAT
+        ================================================== -->
+
+        <section class="chat-section">
+
+
+            <!-- CHAT HEADER -->
+
+            <div class="chat-header">
+                💬 Live Chat
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div
+                id="chatMessages"
+                class="chat-messages"
+            >
+
+                <p>
+                    Selamat datang di RJK97 Live! 💕
+                </p>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+
+            <div class="chat-input">
+
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Tulis pesan..."
+                    maxlength="200"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="sendChatBtn"
+                    type="button"
+                >
+                    Kirim
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 RJK97 Live
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         SOCKET.IO
+    ====================================================== -->
+
+    <script src="/socket.io/socket.io.js"></script>
+
+
+    <!-- =====================================================
+         MAIN SCRIPT
+    ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

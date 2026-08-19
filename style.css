@@ -1,0 +1,1361 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255, 105, 180, 0.12),
+            transparent 35%
+        ),
+        #fff0f7;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+    position: relative;
+    text-align: center;
+    padding: 38px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f9a,
+            #ff69b4,
+            #ff9bd2
+        );
+
+    color: white;
+
+    box-shadow:
+        0 8px 30px rgba(255, 79, 154, 0.25);
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+
+    background: rgba(255, 255, 255, 0.35);
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+main {
+    width: 92%;
+    max-width: 1250px;
+
+    margin: 30px auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+
+    gap: 22px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.live-section,
+.chat-section,
+.live-controls {
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(255, 105, 180, 0.12);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(255, 105, 180, 0.13);
+}
+
+
+/* =====================================================
+   LIVE VIDEO
+===================================================== */
+
+.live-section {
+    padding: 15px;
+}
+
+.live-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background: #111;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.video-container {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #111;
+}
+
+
+/* =====================================================
+   VIDEO
+===================================================== */
+
+#liveVideo {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #111;
+
+    border-radius: 14px;
+}
+
+
+/* Jangan mirror video */
+
+#liveVideo.host-camera {
+    transform: none !important;
+}
+
+#liveVideo.viewer-video {
+    transform: none !important;
+}
+
+#liveVideo.screen-share {
+    transform: none !important;
+}
+
+
+/* =====================================================
+   VIDEO PLACEHOLDER
+===================================================== */
+
+#videoPlaceholder {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle,
+            #333 0%,
+            #1a1a1a 70%
+        );
+
+    z-index: 2;
+}
+
+#videoPlaceholder.hidden {
+    display: none;
+}
+
+.video-placeholder span {
+    font-size: 46px;
+
+    margin-bottom: 12px;
+
+    animation:
+        livePulse 1.8s infinite;
+}
+
+.video-placeholder h2 {
+    font-size: 22px;
+
+    margin-bottom: 7px;
+
+    letter-spacing: 1px;
+}
+
+.video-placeholder p {
+    color: #bbb;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   LIVE PULSE
+===================================================== */
+
+@keyframes livePulse {
+
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   FULLSCREEN BUTTON
+===================================================== */
+
+.fullscreen-btn {
+    position: absolute;
+
+    right: 12px;
+    bottom: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: rgba(0, 0, 0, 0.72);
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.fullscreen-btn:hover {
+    background: #ff69b4;
+
+    transform: scale(1.06);
+}
+
+.fullscreen-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* =====================================================
+   FULLSCREEN
+===================================================== */
+
+.video-container:fullscreen {
+    width: 100vw;
+    height: 100vh;
+
+    background: #000;
+}
+
+.video-container:fullscreen #liveVideo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.video-container:fullscreen .fullscreen-btn {
+    display: block;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   VIEWER INFO
+===================================================== */
+
+.viewer-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 14px 5px 4px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+.viewer-info strong {
+    color: #ff4fa3;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   LIVE CONTROLS
+===================================================== */
+
+.live-controls {
+    width: 92%;
+    max-width: 1250px;
+
+    margin: 28px auto 0;
+
+    padding: 22px;
+
+    text-align: center;
+}
+
+.live-controls h2 {
+    color: #ff4fa3;
+
+    font-size: 21px;
+
+    margin-bottom: 17px;
+}
+
+
+/* =====================================================
+   CONTROL BUTTONS
+===================================================== */
+
+.control-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.control-buttons button {
+    border: none;
+
+    padding: 12px 21px;
+
+    border-radius: 11px;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.control-buttons button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.control-buttons button:active {
+    transform: translateY(0);
+}
+
+.start-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #ff416c,
+            #ff4f81
+        );
+}
+
+.share-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #ff69b4,
+            #ff8ac5
+        );
+}
+
+.stop-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #666,
+            #888
+        );
+}
+
+#liveStatus {
+    margin-top: 16px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+.chat-section {
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 400px;
+
+    padding: 16px;
+}
+
+
+/* =====================================================
+   CHAT HEADER
+===================================================== */
+
+.chat-header {
+    display: flex;
+
+    align-items: center;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #ff4fa3;
+
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid #f3dce8;
+}
+
+
+/* =====================================================
+   CHAT MESSAGES
+===================================================== */
+
+.chat-messages {
+    flex: 1;
+
+    padding: 15px 5px;
+
+    overflow-y: auto;
+
+    max-height: 400px;
+}
+
+
+/* Scrollbar */
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #ffb5d8;
+
+    border-radius: 10px;
+}
+
+
+/* Message */
+
+.chat-messages p {
+    margin-bottom: 9px;
+
+    padding: 9px 11px;
+
+    background: #fff2f8;
+
+    border: 1px solid #ffe1ee;
+
+    border-radius: 10px;
+
+    word-break: break-word;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    transition:
+        background 0.2s ease;
+}
+
+.chat-messages p:hover {
+    background: #ffeaf4;
+}
+
+
+/* =====================================================
+   CHAT INPUT
+===================================================== */
+
+.chat-input {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 8px;
+}
+
+.chat-input input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 12px 13px;
+
+    border:
+        1px solid #ffb5d8;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition:
+        border 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.chat-input input:focus {
+    border-color: #ff69b4;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 105, 180, 0.12);
+}
+
+.chat-input button {
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff69b4,
+            #ff4fa3
+        );
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.chat-input button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(255, 105, 180, 0.25);
+}
+
+.chat-input button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    color: #aaa;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-section {
+        min-height: 350px;
+    }
+
+    .chat-messages {
+        max-height: 350px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    main {
+        width: 94%;
+
+        margin: 20px auto;
+
+        gap: 15px;
+    }
+
+    .live-controls {
+        width: 94%;
+
+        margin-top: 20px;
+
+        padding: 18px;
+    }
+
+    .live-controls h2 {
+        font-size: 19px;
+    }
+
+    .control-buttons {
+        gap: 8px;
+    }
+
+    .control-buttons button {
+        padding: 11px 15px;
+
+        font-size: 14px;
+    }
+
+    .viewer-info {
+        padding-top: 12px;
+    }
+
+    .chat-section {
+        min-height: 350px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .live-section {
+        padding: 10px;
+    }
+
+    .live-video,
+    #liveVideo {
+        border-radius: 11px;
+    }
+
+    .fullscreen-btn {
+        width: 38px;
+        height: 38px;
+
+        right: 9px;
+        bottom: 9px;
+
+        font-size: 19px;
+    }
+
+    .control-buttons {
+        flex-direction: column;
+    }
+
+    .control-buttons button {
+        width: 100%;
+    }
+
+    .chat-input input {
+        font-size: 13px;
+    }
+
+    .chat-input button {
+        padding: 12px 14px;
+    }
+}
+
+
+/* =====================================================
+   EXTRA SAFETY
+===================================================== */
+
+#liveVideo.screen-share {
+    transform: none !important;
+}
+
+/* ================================
+   MIC & CAMERA CONTROL
+================================ */
+
+.mic-btn {
+    background: #8e44ad;
+}
+
+.camera-btn {
+    background: #3498db;
+}
+
+.mic-btn:hover,
+.camera-btn:hover {
+    opacity: 0.85;
+}
+/* ================================
+   LIVE BADGE
+================================ */
+
+.live-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 7px 12px;
+
+    background: rgba(220, 0, 60, 0.9);
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    z-index: 10;
+
+    display: none;
+}
+
+.live-badge.active {
+    display: block;
+}
+
+/* ================================
+   MIC & CAMERA BUTTON
+================================ */
+
+.mic-btn {
+    background: #4caf50;
+}
+
+.camera-btn {
+    background: #2196f3;
+}
+
+.mic-btn:hover {
+    opacity: 0.85;
+}
+
+.camera-btn:hover {
+    opacity: 0.85;
+}
+
+/* =====================================================
+   CHAT REPLY & PIN
+===================================================== */
+
+.chat-message {
+    position: relative;
+}
+
+/* Pesan yang sedang di-reply */
+.reply-preview {
+    display: block;
+
+    margin-bottom: 6px;
+    padding: 6px 9px;
+
+    background: #ffe1ee;
+
+    border-left: 3px solid #ff69b4;
+
+    border-radius: 6px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+}
+
+/* Area tombol pesan */
+.chat-message-actions {
+    display: flex;
+
+    gap: 6px;
+
+    margin-top: 6px;
+}
+
+/* Tombol Reply & Pin */
+.chat-message-actions button {
+    border: none;
+
+    background: transparent;
+
+    color: #ff4fa3;
+
+    font-size: 12px;
+
+    padding: 3px 6px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.chat-message-actions button:hover {
+    background: #ffe1ee;
+
+    transform: translateY(-1px);
+}
+
+/* Pesan yang sedang disematkan */
+.chat-message.pinned {
+    background:
+        linear-gradient(
+            135deg,
+            #fff4b8,
+            #fff9dc
+        );
+
+    border:
+        1px solid #f2d675;
+
+    box-shadow:
+        0 3px 10px rgba(230, 190, 60, 0.15);
+}
+
+/* Label PIN */
+.pin-label {
+    display: inline-block;
+
+    margin-bottom: 5px;
+
+    padding: 3px 7px;
+
+    background: #f0b400;
+
+    color: white;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+/* Kotak sedang membalas */
+.replying-bar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 8px;
+
+    padding: 8px 10px;
+
+    background: #fff0f7;
+
+    border-left: 3px solid #ff69b4;
+
+    border-radius: 7px;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+.replying-bar button {
+    border: none;
+
+    background: transparent;
+
+    color: #ff4fa3;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+/* =====================================================
+   MOBILE CHAT REPLY
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .chat-message-actions button {
+        font-size: 11px;
+
+        padding: 3px 5px;
+    }
+
+    .reply-preview {
+        font-size: 11px;
+    }
+
+    .replying-bar {
+        font-size: 11px;
+    }
+
+}
+
+/* =====================================================
+   CHAT MESSAGE - REPLY & ACTIONS
+===================================================== */
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 10px 11px;
+
+    background: #fff2f8;
+
+    border: 1px solid #ffe1ee;
+
+    border-radius: 11px;
+
+    word-break: break-word;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.chat-message:hover {
+    background: #ffeaf4;
+}
+
+
+/* =====================================================
+   MESSAGE BODY
+===================================================== */
+
+.message-body {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.message-text {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+}
+
+.message-text strong {
+    color: #ff4fa3;
+
+    font-size: 13px;
+}
+
+.message-text span {
+    color: #333;
+}
+
+
+/* =====================================================
+   MESSAGE ACTIONS
+===================================================== */
+
+.message-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+}
+
+.message-actions button {
+    border: none;
+
+    padding: 5px 8px;
+
+    border-radius: 7px;
+
+    background: white;
+
+    border: 1px solid #ffd1e4;
+
+    color: #ff4fa3;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.message-actions button:hover {
+    background: #ffe1ee;
+
+    transform: translateY(-1px);
+}
+
+.message-actions button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   REPLY QUOTE
+===================================================== */
+
+.message-reply {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    margin-bottom: 8px;
+
+    padding: 7px 9px;
+
+    background: #ffe8f3;
+
+    border-left: 3px solid #ff69b4;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    color: #777;
+}
+
+.message-reply strong {
+    color: #ff4fa3;
+
+    font-size: 11px;
+}
+
+.message-reply span {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   REPLY PREVIEW
+===================================================== */
+
+.reply-preview {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 8px;
+
+    margin-bottom: 6px;
+
+    padding: 9px 11px;
+
+    background: #fff0f7;
+
+    border-left: 4px solid #ff69b4;
+
+    border-radius: 9px;
+
+    border-top: 1px solid #ffe1ee;
+    border-right: 1px solid #ffe1ee;
+    border-bottom: 1px solid #ffe1ee;
+}
+
+.reply-preview-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.reply-preview-content strong {
+    color: #ff4fa3;
+
+    font-size: 12px;
+}
+
+.reply-preview-content span {
+    color: #777;
+
+    font-size: 12px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.cancel-reply-btn {
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #ffe1ee;
+
+    color: #ff4fa3;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.cancel-reply-btn:hover {
+    background: #ffc9df;
+
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   PINNED MESSAGE
+===================================================== */
+
+.pinned-message {
+    margin-bottom: 10px;
+
+    padding: 10px 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f7,
+            #ffe4f1
+        );
+
+    border: 1px solid #ffb5d8;
+
+    border-radius: 11px;
+
+    box-shadow:
+        0 4px 12px rgba(255, 105, 180, 0.12);
+}
+
+
+/* =====================================================
+   PINNED HEADER
+===================================================== */
+
+.pinned-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+
+    color: #ff4fa3;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   UNPIN BUTTON
+===================================================== */
+
+.unpin-message-btn {
+    width: 25px;
+    height: 25px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #ffd6e7;
+
+    color: #ff4fa3;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.unpin-message-btn:hover {
+    background: #ffc2dc;
+
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   PINNED CONTENT
+===================================================== */
+
+.pinned-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+.pinned-content strong {
+    color: #ff4fa3;
+
+    font-size: 12px;
+}
+
+.pinned-content span {
+    color: #444;
+
+    word-break: break-word;
+}
+
+
+/* =====================================================
+   MOBILE CHAT
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .chat-message {
+        padding: 9px;
+    }
+
+    .message-actions button {
+        padding: 5px 7px;
+
+        font-size: 10px;
+    }
+
+    .reply-preview {
+        padding: 8px 9px;
+    }
+
+    .pinned-message {
+        padding: 9px;
+    }
+
+}
